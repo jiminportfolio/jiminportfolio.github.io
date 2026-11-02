@@ -1,0 +1,35 @@
+.footer {
+  margin-top: var(--space-6);
+}
+
+.body {
+  padding-block: var(--space-3) var(--page-pad);
+}
+
+.name {
+  font-weight: 600;
+}
+
+/* Contact sits in the right half of the grid (columns 7-12) from tablet up. */
+.contact {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+
+@media (min-width: 48rem) {
+  .contact {
+    justify-self: end;
+    text-align: right;
+  }
+}
+
+.contact a,
+.contact button {
+  text-decoration-color: var(--color-line);
+  transition: text-decoration-color var(--dur-fast) var(--ease);
+}
+
+.contact a:hover {
+  text-decoration-color: currentColor;
+}

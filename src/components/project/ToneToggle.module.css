@@ -1,0 +1,35 @@
+/* Blank lines in a description stay as paragraph breaks. */
+.copy {
+  white-space: pre-line;
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-1);
+}
+
+.controls button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-transform: inherit;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color var(--paren-dur) var(--paren-ease);
+}
+
+/*
+ * Hovered (whether or not it's the active tone) and the active tone itself: both go bold.
+ * color: inherit rather than a literal token, so this reads correctly on the black project
+ * background (white) as well as everywhere else (black).
+ */
+.controls button:is(:hover, :focus-visible),
+.controls button.active {
+  color: inherit;
+  font-weight: 600;
+}

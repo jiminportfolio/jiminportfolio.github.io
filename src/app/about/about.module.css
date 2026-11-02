@@ -1,0 +1,25 @@
+.body {
+  padding-bottom: var(--space-5);
+}
+
+.identity {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.portrait {
+  width: 66.667%;
+  margin-bottom: var(--space-1);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-2);
+}

@@ -1,0 +1,46 @@
+.heading {
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Scale does the work here, not weight. */
+.display {
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.title {
+  font-size: var(--text-title);
+  letter-spacing: -0.015em;
+}
+.lg {
+  font-size: var(--text-lg);
+  line-height: 1.25;
+}
+.heading.base {
+  font-size: var(--text-base);
+  letter-spacing: 0;
+}
+
+.text.base {
+  font-size: var(--text-base);
+}
+.text.sm {
+  font-size: var(--text-sm);
+}
+.muted {
+  color: var(--color-muted);
+}
+.measure {
+  max-width: var(--measure);
+}
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-muted);
+}

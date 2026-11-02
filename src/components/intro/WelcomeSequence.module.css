@@ -1,0 +1,48 @@
+/* Type size is set here only; the sequence measures whatever it renders. */
+.stage {
+  display: grid;
+  justify-items: center;
+  gap: 0.75em;
+  padding-inline: var(--gutter);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 0.9rem + 3vw, 3.25rem);
+  line-height: 1.15;
+  color: #fff;
+  text-align: center;
+  user-select: none;
+}
+
+.welcome {
+  margin: 0;
+}
+
+/* Pre-animation states, so nothing flashes before the timeline starts. */
+.hiddenLtr {
+  clip-path: inset(-25% 100% -25% -2%);
+}
+
+.hiddenCenter {
+  clip-path: inset(-25% 50% -25% 50%);
+}
+
+/* Outer element falls; inner element squashes on impact (from its bottom edge). */
+.drop {
+  opacity: 0;
+}
+
+.impact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em; /* also the gap of the collapsed "( )" */
+  transform-origin: 50% 100%;
+}
+
+.paren {
+  display: inline-block;
+}
+
+.hope {
+  display: inline-block;
+  white-space: nowrap;
+}

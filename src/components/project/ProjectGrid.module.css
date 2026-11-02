@@ -1,0 +1,35 @@
+.wrap {
+  padding-top: var(--space-2);
+}
+
+/*
+ * On the site's shared 6-column grid: cards span all 6 (1 across) on mobile, 3 (2 across) from
+ * 40rem, and 2 (3 across, i.e. columns 1-2 / 3-4 / 5-6) from 64rem. repeat(N,1fr) and
+ * repeat(6,1fr)+span(6/N) produce identical card widths for the same gutter, so this is the same
+ * three-across desktop layout as before, now genuinely aligned to the page's 6 columns.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  grid-column: span 6;
+  min-width: 0;
+}
+
+@media (min-width: 40rem) {
+  .grid > li {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid > li {
+    grid-column: span 2;
+  }
+}

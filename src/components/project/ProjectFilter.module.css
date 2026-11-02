@@ -1,0 +1,41 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--text-sm);
+  /* Optical nudge: centre on the x-height of "works" rather than its tall "k". */
+  transform: translateY(calc(var(--text-display) * 0.15));
+}
+
+.item,
+.favorite {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-transform: inherit;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color var(--paren-dur) var(--paren-ease);
+}
+
+/* All / categories: bold marks hover and the active selection. */
+.item:is(:hover, :focus-visible),
+.item[aria-pressed="true"] {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+/*
+ * My Favorites: the one exception. Its "( )" are permanent label text (see ProjectFilter.tsx),
+ * never added or removed on hover/active — only the weight changes, same as the other items.
+ */
+.favorite:is(:hover, :focus-visible),
+.favorite[aria-pressed="true"] {
+  color: var(--color-fg);
+  font-weight: 600;
+}

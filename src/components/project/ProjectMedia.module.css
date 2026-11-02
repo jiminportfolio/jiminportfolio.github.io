@@ -1,0 +1,77 @@
+/* Blocks stack vertically; each gets its own 6-column row so grouped images never bleed into a
+   neighbouring block's row. Spacing between blocks is looser than the spacing inside one. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+.row {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns, 6), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--gutter);
+  align-items: start;
+}
+
+/* Responsive column-span: --span-base/md/lg are set inline per block (see ProjectMedia.tsx).
+   Mobile defaults to a full-width single column so no image is ever squeezed small. */
+.cell {
+  grid-column: var(--start-base, auto) / span var(--span-base, 6);
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .cell {
+    grid-column: var(--start-md, auto) / span var(--span-md, 6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .cell {
+    grid-column: var(--start-lg, auto) / span var(--span-lg, 6);
+  }
+}
+
+/*
+ * Every project image/video is capped at 720px tall, or the available height under the header
+ * on a shorter screen, whichever is smaller — never a fixed height. Width fills the column
+ * (never wider than 100% of it) and height follows the ratio, until max-height binds; when it
+ * does, object-fit: contain keeps the picture itself at its true ratio (letterboxed, centered)
+ * inside that now-shorter box, rather than distorting it. (width/height: auto with only
+ * max-width/max-height collapses an unloaded, lazy-loaded image to 0x0 in this browser, since
+ * there is then no definite dimension to size from before the pixels arrive — width: 100% is
+ * the definite anchor that avoids that.)
+ */
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(720px, calc(100dvh - var(--header-h) - 2 * var(--page-margin)));
+  object-fit: contain;
+}
+
+.caption {
+  grid-column: 1 / -1;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.text {
+  max-width: var(--measure);
+}
+
+/* An "inset" group: one narrower, centered container; the images inside it share the space by
+   their own aspect ratio (contain, never cropped), independent of the page's 6-column tracks. */
+.insetGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter);
+}
+
+.insetGroup > * {
+  flex: 1 1 0;
+  min-width: 0;
+}

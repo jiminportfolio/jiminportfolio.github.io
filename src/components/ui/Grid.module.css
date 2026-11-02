@@ -1,0 +1,23 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns, 6), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--space-4);
+}
+
+.item {
+  grid-column: var(--start) / span var(--span);
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .item {
+    grid-column: var(--start-md) / span var(--span-md);
+  }
+}
+
+@media (min-width: 64rem) {
+  .item {
+    grid-column: var(--start-lg) / span var(--span-lg);
+  }
+}

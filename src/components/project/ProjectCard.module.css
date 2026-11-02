@@ -1,0 +1,64 @@
+.card {
+  display: block;
+  color: var(--color-fg);
+  text-decoration: none;
+}
+
+/* Caption above the thumbnail, a small step (0.5rem) clear of it. */
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 0;
+  padding-bottom: 0.5rem;
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Category and separator: black at 50%. The title keeps full black. */
+.category {
+  flex: none;
+  font-weight: 500;
+  color: rgb(0 0 0 / 0.5);
+}
+
+.bar {
+  flex: none;
+  color: rgb(0 0 0 / 0.5);
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+/* Every thumbnail: the same 3:4 portrait frame, image cropped to fill it. */
+.frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--color-tint);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+
+@media (hover: hover) {
+  .card:hover .image {
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+  .card:hover .image {
+    transform: none;
+  }
+}

@@ -1,0 +1,23 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.grid {
+  height: 100%;
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns, 6), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+}
+
+.grid span {
+  /* Mid-grey so the guides read on both the white site background and black project pages. */
+  background: rgba(128, 128, 128, 0.15);
+  outline: 1px solid rgba(128, 128, 128, 0.35);
+}
