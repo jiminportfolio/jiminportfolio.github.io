@@ -10,6 +10,7 @@ export const encore: Project = {
   status: "published",
   layout: "default",
   category: "Branding",
+  year: 2026,
   tags: [],
   description: {
     professional:
