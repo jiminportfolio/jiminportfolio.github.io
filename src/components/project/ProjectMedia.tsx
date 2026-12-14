@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { ImageSize, MediaImage, ProjectBlock } from "@/lib/types";
 import { Text } from "@/components/ui/Typography";
 import { Container } from "@/components/ui/Container";
+import { LoopingVideo } from "./LoopingVideo";
 import styles from "./ProjectMedia.module.css";
 
 type Cols = { base: number; md?: number; lg?: number };
@@ -38,15 +39,26 @@ function groupSpan(n: number): Cols {
 }
 
 export function ProjectMedia({ blocks }: { blocks: ProjectBlock[] }) {
-  return (
-    <Container>
-      <div className={styles.stack}>
-        {blocks.map((block, i) => (
-          <BlockRow key={i} block={block} />
-        ))}
-      </div>
-    </Container>
-  );
+  // Consecutive blocks on the same surface share one full-width band.
+  const runs: { light: boolean; blocks: ProjectBlock[] }[] = [];
+  for (const block of blocks) {
+    const light = block.surface === "light";
+    const last = runs.at(-1);
+    if (last && last.light === light) last.blocks.push(block);
+    else runs.push({ light, blocks: [block] });
+  }
+
+  return runs.map((run, r) => (
+    <div key={r} className={run.light ? styles.light : undefined}>
+      <Container>
+        <div className={styles.stack}>
+          {run.blocks.map((block, i) => (
+            <BlockRow key={i} block={block} />
+          ))}
+        </div>
+      </Container>
+    </div>
+  ));
 }
 
 function BlockRow({ block }: { block: ProjectBlock }) {
@@ -71,17 +83,21 @@ function BlockRow({ block }: { block: ProjectBlock }) {
     return (
       <figure className={styles.row}>
         <div className={styles.cell} style={vars(span, start)}>
-          <video
-            className={styles.media}
-            src={block.video.src}
-            poster={block.video.poster}
-            width={block.video.width}
-            height={block.video.height}
-            aria-label={block.video.label}
-            controls
-            playsInline
-            preload="metadata"
-          />
+          {block.loop ? (
+            <LoopingVideo video={block.video} className={styles.media} />
+          ) : (
+            <video
+              className={styles.media}
+              src={block.video.src}
+              poster={block.video.poster}
+              width={block.video.width}
+              height={block.video.height}
+              aria-label={block.video.label}
+              controls
+              playsInline
+              preload="metadata"
+            />
+          )}
         </div>
         {block.caption ? <figcaption className={styles.caption}>{block.caption}</figcaption> : null}
       </figure>
@@ -108,8 +124,9 @@ function BlockRow({ block }: { block: ProjectBlock }) {
   }
 
   const cellSpan = groupSpan(images.length);
+  const centered = block.type === "imagePair" && block.align === "center";
   return (
-    <figure className={styles.row}>
+    <figure className={centered ? `${styles.row} ${styles.centered}` : styles.row}>
       {images.map((image) => (
         <div key={image.src} className={styles.cell} style={vars(cellSpan)}>
           <Picture image={image} spanLg={cellSpan.lg ?? 6} />

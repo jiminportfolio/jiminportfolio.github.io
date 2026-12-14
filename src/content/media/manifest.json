@@ -263,6 +263,61 @@
     "originalWidth": 1026,
     "originalHeight": 984
   },
+  "encore/group-39": {
+    "src": "/media/encore/group-39.webp?v=342b5f58",
+    "width": 2192,
+    "height": 585,
+    "original": "source-assets/Encore/Group 39.png",
+    "originalSha256": "342b5f5802dce62e201764f4c244fd0620d39983c2fe9b95368510f8bd8627c9",
+    "originalSize": 305699,
+    "originalMtimeMs": 1797277640000,
+    "originalWidth": 2192,
+    "originalHeight": 585
+  },
+  "encore/group-40": {
+    "src": "/media/encore/group-40.webp?v=2b51ddfa",
+    "width": 2192,
+    "height": 1233,
+    "original": "source-assets/Encore/Group 40.png",
+    "originalSha256": "2b51ddfa23aeb7de15105d70707aaed87edc75ce39b735aef818ca3ca7b998db",
+    "originalSize": 1844485,
+    "originalMtimeMs": 1797277640000,
+    "originalWidth": 2192,
+    "originalHeight": 1233
+  },
+  "encore/mockup-1-1": {
+    "src": "/media/encore/mockup-1-1.webp?v=7b4fd8e8",
+    "width": 2192,
+    "height": 1233,
+    "original": "source-assets/Encore/mockup_1 1.png",
+    "originalSha256": "7b4fd8e89284e1ec6e6697a1dbfa07fb9fe6c7da014ed69c82ebcba327aa8823",
+    "originalSize": 1722574,
+    "originalMtimeMs": 1797277640000,
+    "originalWidth": 2192,
+    "originalHeight": 1233
+  },
+  "encore/slide-16-9-64": {
+    "src": "/media/encore/slide-16-9-64.webp?v=dbb32d7f",
+    "width": 1920,
+    "height": 1080,
+    "original": "source-assets/Encore/Slide 16_9 - 64.png",
+    "originalSha256": "dbb32d7f70d9efcc864d5d77251dfd5d1396add2b37cdad6a96c8d0b454a31b6",
+    "originalSize": 1981078,
+    "originalMtimeMs": 1797280766159.5005,
+    "originalWidth": 1920,
+    "originalHeight": 1080
+  },
+  "encore/slide-16-9-69": {
+    "src": "/media/encore/slide-16-9-69.webp?v=236c1d81",
+    "width": 1920,
+    "height": 1080,
+    "original": "source-assets/Encore/Slide 16_9 - 69.png",
+    "originalSha256": "236c1d8106f0ff119dac59fc80e5b482711fdf28146261e15d4271c4adc9dffb",
+    "originalSize": 1748701,
+    "originalMtimeMs": 1797280698909.7173,
+    "originalWidth": 1920,
+    "originalHeight": 1080
+  },
   "ikea-rebrand/mg-6838": {
     "src": "/media/ikea-rebrand/mg-6838.webp?v=e1fa72a2",
     "width": 2560,
@@ -832,6 +887,17 @@
     "originalSha256": "ffff6227e2c9b696b52fd8ad6e118ee7e939509abfc1fc2327a0b98b046725c6",
     "originalSize": 204575,
     "originalMtimeMs": 1793469209739.7683,
+    "originalWidth": 612,
+    "originalHeight": 792
+  },
+  "encore/thumbnail": {
+    "src": "/media/encore/thumbnail.dfdf27f6.webp",
+    "width": 612,
+    "height": 792,
+    "original": "source-assets/Encore/encore_thumbnail.png",
+    "originalSha256": "dfdf27f6adf740b13de0d783eef0400a41cff275ff0998c8d4c58e0e9f2d680e",
+    "originalSize": 336881,
+    "originalMtimeMs": 1797279902872.723,
     "originalWidth": 612,
     "originalHeight": 792
   },

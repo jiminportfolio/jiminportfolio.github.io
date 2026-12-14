@@ -7,6 +7,14 @@
   padding-bottom: var(--space-5);
 }
 
+/* A full-width white band (blocks with surface: "light") on the otherwise black project page. */
+.light {
+  background: #fff;
+  color: #000;
+  --color-muted: #6e6e6e;
+  padding-top: var(--space-5);
+}
+
 .row {
   margin: 0;
   display: grid;
@@ -14,6 +22,10 @@
   column-gap: var(--gutter);
   row-gap: var(--gutter);
   align-items: start;
+}
+
+.centered {
+  align-items: center;
 }
 
 /* Responsive column-span: --span-base/md/lg are set inline per block (see ProjectMedia.tsx).

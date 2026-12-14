@@ -34,12 +34,21 @@ export type MediaVideo = {
  */
 export type ImageSize = "full" | "wide" | "inset";
 
-export type ProjectBlock =
+/**
+ * "light" places the block on a full-width white band instead of the page's black background.
+ * Consecutive light blocks share one band.
+ */
+export type BlockSurface = "light";
+
+export type ProjectBlock = { surface?: BlockSurface } & (
   | { type: "text"; body: string }
   | { type: "image"; image: MediaImage; size?: ImageSize; caption?: string }
-  | { type: "imagePair"; images: [MediaImage, MediaImage]; size?: ImageSize; caption?: string }
+  /** `align: "center"` lines the two images up on their middles instead of their tops. */
+  | { type: "imagePair"; images: [MediaImage, MediaImage]; size?: ImageSize; caption?: string; align?: "center" }
   | { type: "imageGrid"; images: MediaImage[]; size?: ImageSize; caption?: string }
-  | { type: "video"; video: MediaVideo; size?: ImageSize; caption?: string };
+  /** `loop`: plays muted on repeat with no controls, like a GIF (still, with controls, for reduced motion). */
+  | { type: "video"; video: MediaVideo; size?: ImageSize; caption?: string; loop?: boolean }
+);
 
 /**
  * Identifiers of the available project page layouts.

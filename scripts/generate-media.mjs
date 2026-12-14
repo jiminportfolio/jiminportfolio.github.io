@@ -53,6 +53,7 @@ const FOLDERS = {
   about: "about",
   allabove: "above-all",
   curva: "curva",
+  Encore: "encore",
   excusedme: "excused-me",
   iconography: "iconography",
   ikea: "ikea-rebrand",
