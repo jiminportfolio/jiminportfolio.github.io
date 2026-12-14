@@ -10,6 +10,7 @@ export const aboveAll: Project = {
   status: "published",
   layout: "default",
   category: "Branding",
+  year: 2027,
   favorite: true,
   tags: [],
   description: {

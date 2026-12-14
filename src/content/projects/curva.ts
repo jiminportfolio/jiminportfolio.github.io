@@ -10,6 +10,7 @@ export const curva: Project = {
   status: "published",
   layout: "default",
   category: "Branding",
+  year: 2026,
   favorite: true,
   tags: [],
   description: {
